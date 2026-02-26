@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pumpdict — Trench Prediction Market</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <a href="/" class="logo">
+                    <img src="logo.png" alt="Pumpdict" class="logo-img">
+                    <span class="logo-text">pumpdict<span class="logo-dot">.fun</span></span>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" placeholder="Search markets..." class="search-input">
+                </div>
+                <button id="wallet-btn" class="wallet-btn">
+                    <img src="https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png" alt="SOL" class="sol-icon">
+                    <span id="wallet-text">Connect Wallet</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Predict the Trenches</h1>
+                <p>Trade on crypto outcomes. Put your SOL where your mouth is.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">$42.8K</span>
+                    <span class="stat-label">Total Volume</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">847</span>
+                    <span class="stat-label">Traders</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">24</span>
+                    <span class="stat-label">Active Markets</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <section class="categories">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">Trending</button>
+                <button class="category-tab" data-category="tokens">Tokens</button>
+                <button class="category-tab" data-category="memecoins">Memecoins</button>
+                <button class="category-tab" data-category="dex">DEX</button>
+                <button class="category-tab" data-category="launches">Launches</button>
+                <button class="category-tab" data-category="exchanges">Exchanges</button>
+                <button class="category-tab" data-category="people">People</button>
+                <button class="category-tab" data-category="events">Events</button>
+            </div>
+        </section>
+
+        <!-- Markets Grid -->
+        <main class="markets-container">
+            <div class="markets-grid" id="markets-grid">
+                <!-- Markets will be injected by JS -->
+            </div>
+        </main>
+
+        <!-- Trade Modal -->
+        <div class="modal-overlay" id="trade-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modal-title">Market Title</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="outcome-selector">
+                        <button class="outcome-btn yes active" id="outcome-yes">
+                            <span class="outcome-label">Yes</span>
+                            <span class="outcome-price" id="yes-price">50c</span>
+                        </button>
+                        <button class="outcome-btn no" id="outcome-no">
+                            <span class="outcome-label">No</span>
+                            <span class="outcome-price" id="no-price">50c</span>
+                        </button>
+                    </div>
+                    <div class="amount-input">
+                        <label>Amount (SOL)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="trade-amount" placeholder="0.00" step="0.01" min="0.01">
+                            <div class="quick-amounts">
+                                <button class="quick-amt" data-amount="0.1">0.1</button>
+                                <button class="quick-amt" data-amount="0.5">0.5</button>
+                                <button class="quick-amt" data-amount="1">1</button>
+                                <button class="quick-amt" data-amount="5">5</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trade-summary">
+                        <div class="summary-row">
+                            <span>Potential Return</span>
+                            <span id="potential-return">0 SOL</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shares</span>
+                            <span id="shares-count">0</span>
+                        </div>
+                    </div>
+                    <button class="trade-btn" id="place-trade-btn">
+                        <span id="trade-btn-text">Connect Wallet to Trade</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Pumpdict" class="footer-logo">
+                    <span>pumpdict.fun</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Docs</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">GitHub</a>
+                </div>
+                <div class="footer-disclaimer">
+                    Trade at your own risk. DYOR. NFA.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
